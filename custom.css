@@ -1,0 +1,249 @@
+/* ========= THEME ========= */
+:root {
+  --brand: #0a7a2a; /* accent green */
+  --text: #1a1a1a; /* body text */
+  --muted: #6c757d; /* secondary text */
+  --dark: #0f1114; /* optional dark footer bg */
+  --radius: 1rem; /* 16px rounded corners */
+  --tile-border: rgba(0, 0, 0, 0.06);
+}
+
+html,
+body {
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+  color: var(--text);
+  background: #fff;
+}
+
+/* ========= UTILITIES / HELPERS ========= */
+.rounded-4 {
+  border-radius: var(--radius) !important;
+}
+.object-fit-cover {
+  object-fit: cover;
+}
+.shadow-soft {
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.07);
+}
+.text-muted,
+.text-secondary {
+  color: var(--muted) !important;
+}
+
+/* ========= NAVBAR ========= */
+.navbar .nav-link {
+  font-weight: 500;
+}
+.navbar .nav-link.active {
+  color: var(--brand) !important;
+}
+.cart-link {
+  color: inherit;
+}
+
+/* ========= PAGE TITLE STRIP ========= */
+.bg-body-tertiary {
+  background-color: #f3f3f3 !important;
+}
+
+/* ========= FORMS & BUTTONS ========= */
+.form-label {
+  color: #555;
+}
+.form-control {
+  border-radius: 0.75rem;
+}
+.form-control:focus {
+  box-shadow: none;
+  border-color: var(--brand);
+}
+
+.btn-brand {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff !important;
+}
+
+.btn-brand:hover {
+  background: var(--brand);
+  border-color: var(--brand);
+  color: #fff !important; /* keep text white */
+  filter: brightness(0.95); /* slight darken effect */
+}
+
+/* ========= HERO ========= */
+.hero-home {
+  padding: clamp(56px, 9vw, 120px) 0;
+}
+.hero-title {
+  font-size: 60px;
+  line-height: 70px;
+  /* If you actually want Poppins, load it in <head>; otherwise Inter is used */
+  font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial,
+    sans-serif;
+}
+
+/* ========= PRODUCT TILES ========= */
+.product-plate {
+  background: #f1f5f3; /* pale plate */
+  padding: 1.25rem;
+  aspect-ratio: 1/1;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--tile-border);
+}
+.product-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+.product-plate:hover img {
+  transform: scale(1.04);
+}
+
+.product-title {
+  font-weight: 700;
+  font-size: 1.4rem;
+  margin-bottom: 0.1rem;
+  color: #000; /* black by default */
+}
+.product-price {
+  color: #000;
+} /* black by default */
+
+/* --- Force product titles/prices to stay black even inside links --- */
+a .product-title,
+a .product-price,
+a:link .product-title,
+a:visited .product-title,
+a:link .product-price,
+a:visited .product-price {
+  color: #000 !important;
+  text-decoration: none !important;
+}
+
+/* optional: a lighter hover for the title only */
+a:hover .product-title {
+  color: #555 !important;
+}
+
+/* ========= CAROUSEL (2 slides) ========= */
+.carousel-hero {
+  max-width: 1200px;
+  margin-inline: auto;
+}
+.carousel-hero .carousel-inner {
+  height: clamp(260px, 48vw, 520px);
+}
+.carousel-hero .carousel-item {
+  height: 100%;
+}
+.carousel-hero .carousel-item img {
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Dots styling */
+.carousel-indicators [data-bs-target] {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: rgba(0, 0, 0, 0.35);
+}
+.carousel-indicators .active {
+  background-color: rgba(0, 0, 0, 0.65);
+}
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+  filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.35));
+}
+
+/* ========= CONTACT PAGE ========= */
+.contact-box {
+  border: 1px solid var(--tile-border);
+}
+.icon-round {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #e6f3ea; /* pale green halo */
+  color: var(--brand);
+  font-size: 1.35rem;
+}
+
+/* ========= ABOUT PAGE ========= */
+.highlight-tile {
+  border: 1px solid var(--tile-border);
+  border-radius: var(--radius);
+  padding: 1.25rem;
+}
+
+.review-card blockquote {
+  color: #333;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+.review-card .text-warning {
+  letter-spacing: 2px;
+} /* star spacing */
+
+/* ========= FOOTER ========= */
+.footer {
+  background: #fff;
+}
+.footer .footer-links a {
+  color: #000;
+  text-decoration: none;
+}
+.footer .footer-links a:hover {
+  text-decoration: underline;
+}
+.footer .footer-links a.active {
+  color: var(--brand);
+}
+
+/* Optional dark footer variant */
+.footer-dark {
+  background: var(--dark);
+  color: #fff;
+}
+.footer-dark .footer-links a {
+  color: #fff;
+}
+.footer-dark .footer-links a.active {
+  color: #9be7af;
+}
+
+/* ========= RESPONSIVE ========= */
+@media (max-width: 575.98px) {
+  .display-6,
+  .h2 {
+    font-size: 1.6rem;
+  }
+  .icon-round {
+    width: 52px;
+    height: 52px;
+  }
+  .footer .footer-links a {
+    display: inline-block;
+    margin: 0 0.75rem 0.25rem;
+  }
+  .product-title {
+    font-size: 1.2rem;
+  }
+  .hero-title {
+    font-size: clamp(2rem, 9vw, 3rem);
+  }
+}
+
+@media (min-width: 992px) {
+  .hero .section {
+    padding-top: 96px;
+    padding-bottom: 96px;
+  }
+}
